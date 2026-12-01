@@ -207,6 +207,17 @@ class HotspotBlock(blocks.StructBlock):
     url = blocks.CharBlock(
         max_length=400, required=False, label="Oppure un link",
         help_text="Usato solo se non è scelta una pagina. Es. /contatti o https://…")
+    section = blocks.CharBlock(
+        max_length=120, required=False, label="Sezione della pagina collegata (facoltativa)",
+        help_text="Il titolo di una sezione della pagina collegata, scritto come compare sul sito "
+                  "(es. 'Monitoraggio frane'). Il link porta direttamente a quella sezione.")
+    on_click = blocks.ChoiceBlock(
+        choices=[
+            ("text", "Mostra il testo (com'è oggi)"),
+            ("go", "Vai direttamente alla pagina / sezione collegata"),
+        ],
+        default="text", required=False, label="Al clic sul punto",
+        help_text="«Vai direttamente» funziona se è scelta una pagina o un link.")
     link_label = blocks.CharBlock(
         max_length=40, required=False, label="Testo del link",
         help_text="Vuoto = 'Scopri di più'.")
